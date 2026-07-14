@@ -1,0 +1,129 @@
+{
+  "entities": {
+    "product": {
+      "title": "Product",
+      "description": "Product in inventory",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "sku": { "type": "string" },
+        "category": { "type": "string" },
+        "costPrice": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "stock": { "type": "number" },
+        "minStock": { "type": "number" },
+        "vendorId": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "sku", "category", "costPrice", "sellingPrice", "stock", "minStock", "createdAt"]
+    },
+    "customer": {
+      "title": "Customer",
+      "description": "Customer for loyalty program",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "points": { "type": "number" },
+        "totalSpent": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "phone", "points", "totalSpent", "createdAt"]
+    },
+    "vendor": {
+      "title": "Vendor",
+      "description": "Supplier / Vendor profile",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "contactPerson": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "contactPerson", "phone", "createdAt"]
+    },
+    "transaction": {
+      "title": "Transaction",
+      "description": "POS sales transaction",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "receiptNo": { "type": "string" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "discountType": { "type": "string", "enum": ["percentage", "flat"] },
+        "discountValue": { "type": "number" },
+        "total": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["Cash", "Card", "UPI"] },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "items": {
+          "type": "array"
+        }
+      },
+      "required": ["id", "receiptNo", "subtotal", "discount", "discountType", "discountValue", "total", "paymentMethod", "timestamp", "items"]
+    },
+    "purchase": {
+      "title": "Purchase",
+      "description": "Supplier purchase order or inventory sourcing",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "billNo": { "type": "string" },
+        "vendorId": { "type": "string" },
+        "vendorName": { "type": "string" },
+        "total": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["Cash", "Online", "Udhaari"] },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["Paid", "Unpaid"] },
+        "items": {
+          "type": "array"
+        }
+      },
+      "required": ["id", "billNo", "total", "paymentMethod", "timestamp", "status", "items"]
+    },
+    "scan": {
+      "title": "Scan",
+      "description": "Real-time barcode scan event from phone camera",
+      "type": "object",
+      "properties": {
+        "sku": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sku", "timestamp"]
+    }
+  },
+  "firestore": {
+    "users/{email}/products/{productId}": {
+      "schema": "product",
+      "description": "Products list belonging to the user"
+    },
+    "users/{email}/customers/{customerId}": {
+      "schema": "customer",
+      "description": "Loyalty customers database"
+    },
+    "users/{email}/vendors/{vendorId}": {
+      "schema": "vendor",
+      "description": "Sourcing suppliers database"
+    },
+    "users/{email}/transactions/{transactionId}": {
+      "schema": "transaction",
+      "description": "Sales receipt records"
+    },
+    "users/{email}/purchases/{purchaseId}": {
+      "schema": "purchase",
+      "description": "Inventory acquisition bills"
+    },
+    "users/{email}/scans/{scanId}": {
+      "schema": "scan",
+      "description": "Real-time phone scans queue"
+    }
+  }
+}
